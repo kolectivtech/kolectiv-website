@@ -1,0 +1,222 @@
+@media (prefers-reduced-motion: no-preference) {
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 67% 40%, #00a4b429, transparent 44%),
+      radial-gradient(ellipse at 87% 70%, #005d7420, transparent 48%);
+    animation: ko-field 5s cubic-bezier(0.2, 0.75, 0.24, 1) both;
+  }
+  .hero .tag,
+  .hero h1,
+  .hero h1 em,
+  .hero p,
+  .hero .actions,
+  .hero-foot {
+    animation: ko-intro 0.85s cubic-bezier(0.2, 0.75, 0.24, 1) both;
+  }
+  .hero h1 {
+    animation-name: ko-mask;
+    animation-delay: 100ms;
+  }
+  .hero h1 em {
+    animation-name: ko-ink;
+    animation-delay: 380ms;
+  }
+  .hero p {
+    animation-delay: 240ms;
+  }
+  .hero .actions {
+    animation-delay: 360ms;
+  }
+  .hero-foot {
+    animation-delay: 520ms;
+  }
+  .blueprint,
+  .feature {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 300ms cubic-bezier(0.2, 0.75, 0.24, 1);
+  }
+  .blueprint svg {
+    animation: ko-diagram 1.25s cubic-bezier(0.2, 0.75, 0.24, 1) both;
+  }
+  .blueprint svg > g:has(rect) > path {
+    stroke-dasharray: 640;
+    animation: ko-trace 1.7s cubic-bezier(0.2, 0.65, 0.25, 1) 0.18s both;
+  }
+  .blueprint svg > g[transform] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ko-assemble 1.05s cubic-bezier(0.18, 0.7, 0.2, 1) 0.17s both;
+  }
+  .blueprint svg > g[transform]:nth-last-of-type(2) {
+    animation-delay: 0.24s;
+  }
+  .blueprint svg > g[transform]:nth-last-of-type(1) {
+    animation-delay: 0.31s;
+  }
+  .actions .button span {
+    display: inline-block;
+    transform: translate(var(--mx, 0px), var(--my, 0px));
+    transition: transform 0.24s ease;
+  }
+  .button:active {
+    scale: 0.98;
+  }
+  .button {
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      scale 0.2s;
+  }
+  .catalog-list button {
+    transition:
+      background-color 0.24s,
+      color 0.24s;
+  }
+  .catalog-list button span:last-child {
+    transition: transform 0.24s;
+  }
+  .catalog-list button:hover span:last-child,
+  .catalog-list button[aria-pressed='true'] span:last-child {
+    transform: translate(2px, -2px);
+  }
+  @supports (animation-timeline: scroll()) {
+    .site-header::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      background: #008b9b;
+      transform-origin: left;
+      animation: ko-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+    .blueprint {
+      animation: ko-parallax linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    .stages {
+      position: relative;
+    }
+    .stages::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 2px;
+      background: #00a4b4;
+      transform-origin: left;
+      animation: ko-progress linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .catalog .feature {
+    position: sticky;
+    top: 102px;
+    align-self: start;
+  }
+}
+
+@keyframes ko-intro {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes ko-mask {
+  from {
+    clip-path: inset(0 0 100%);
+    translate: 0 20px;
+  }
+  to {
+    clip-path: inset(0 -5% -12%);
+    translate: 0 0;
+  }
+}
+
+@keyframes ko-ink {
+  from {
+    color: #101820;
+  }
+  to {
+    color: #005d74;
+  }
+}
+
+@keyframes ko-field {
+  from {
+    transform: translate(-9%, 9%) scale(0.86);
+    opacity: 0.45;
+  }
+  to {
+    transform: translate(5%, -5%) scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes ko-diagram {
+  from {
+    clip-path: inset(0 47%);
+    opacity: 0.45;
+  }
+  to {
+    clip-path: inset(0);
+    opacity: 1;
+  }
+}
+
+@keyframes ko-trace {
+  from {
+    stroke-dashoffset: 640;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ko-assemble {
+  from {
+    translate: 0 -34px;
+    opacity: 0;
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+@keyframes ko-progress {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes ko-parallax {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 42px;
+  }
+}
