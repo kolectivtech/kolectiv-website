@@ -1,6 +1,6 @@
 import React from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
-import App from './App'
+import Site from './Site'
 import Motion from './Motion'
 import './index.css'
 
@@ -12,7 +12,7 @@ if (!rootElement) {
 
 const app = (
   <React.StrictMode>
-    <App />
+    <Site path={location.pathname} />
     <Motion />
   </React.StrictMode>
 )

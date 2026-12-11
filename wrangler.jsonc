@@ -1,0 +1,34 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "kolectiv-website",
+  "main": "./src/index.js",
+  "compatibility_date": "2026-12-07",
+  "keep_vars": true,
+  "send_metrics": false,
+  "secrets": {
+    "required": ["ZOHO_CLIENT_ID", "ZOHO_CLIENT_SECRET", "ZOHO_REFRESH_TOKEN"]
+  },
+  "vars": {
+    "ZOHO_ACCOUNTS_DOMAIN": "https://accounts.zoho.com",
+    "ZOHO_API_DOMAIN": "https://mail.zoho.com",
+    "ZOHO_REDIRECT_URI": "https://kolectiv.com.do/api/zoho/callback",
+    "ZOHO_ACCOUNT_ID": "6995254000000008002",
+    "CONTACT_EMAIL": "info@kolectiv.com.do",
+    "CONTACT_FROM_EMAIL": "info@kolectiv.com.do",
+    "CONTACT_CONFIRMATION_FROM_EMAIL": "noreply@kolectiv.com.do",
+    "ALLOWED_ORIGINS": "https://kolectiv.com.do,https://www.kolectiv.com.do"
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "ratelimits": [
+    {
+      "name": "CONTACT_LIMITER",
+      "namespace_id": "486935020",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ]
+}

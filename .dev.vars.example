@@ -1,0 +1,11 @@
+ZOHO_CLIENT_ID=
+ZOHO_CLIENT_SECRET=
+ZOHO_REFRESH_TOKEN=
+ZOHO_ACCOUNT_ID=
+ZOHO_ACCOUNTS_DOMAIN=https://accounts.zoho.com
+ZOHO_API_DOMAIN=https://mail.zoho.com
+ZOHO_REDIRECT_URI=https://kolectiv.com.do/api/zoho/callback
+CONTACT_EMAIL=info@kolectiv.com.do
+CONTACT_FROM_EMAIL=
+CONTACT_CONFIRMATION_FROM_EMAIL=noreply@kolectiv.com.do
+ALLOWED_ORIGINS=https://kolectiv.com.do,https://www.kolectiv.com.do
