@@ -3,55 +3,41 @@ import type { FormEvent, ReactNode } from 'react'
 
 const esNav = [
   ['Inicio', 'inicio'],
-  ['Servicios', 'servicios'],
-  ['Industria', 'industria'],
-  ['Productos', 'productos'],
-  ['Metodología', 'metodologia'],
   ['Nosotros', 'nosotros'],
+  ['Capacidades', 'servicios'],
+  ['Productos', 'productos'],
+  ['Contacto', 'contacto'],
 ]
 
 const esServices = [
-  ['Software empresarial', 'Sistemas a la medida que centralizan operaciones, información y decisiones críticas.'],
-  ['Aplicaciones y plataformas', 'Interfaces web y plataformas digitales diseñadas para escalar con tu operación.'],
-  ['Automatización', 'Flujos y procesos que reducen trabajo manual, errores y tiempos de ejecución.'],
-  ['Integraciones y APIs', 'Conectamos plataformas, servicios externos y bases de datos en ecosistemas consistentes.'],
-  ['Consultoría y arquitectura', 'Diagnóstico, diseño de solución y hoja de ruta tecnológica para decisiones responsables.'],
-  ['Cloud y modernización', 'Infraestructura moderna, migración y evolución de sistemas existentes.'],
-  ['Soporte y mantenimiento', 'Acompañamiento continuo, documentación y mejoras para mantener la operación disponible.'],
-]
-
-const esIndustries = [
-  ['Construcción e ingeniería', 'Control operativo, trazabilidad y coordinación de proyectos.'],
-  ['Inmobiliaria y propiedades', 'Administración de activos, procesos comerciales y mantenimiento.'],
-  ['Comercio y distribución', 'Catálogos, inventario, ventas y operaciones entre sistemas.'],
-  ['Logística y transporte', 'Seguimiento, planificación, documentación y visibilidad operativa.'],
-  ['Servicios profesionales', 'Gestión de solicitudes, clientes, entregables y facturación.'],
-  ['Empresas de servicios', 'Automatización de procesos recurrentes y atención multicanal.'],
+  ['Ingeniería de software', 'Diseño y desarrollo de aplicaciones modernas, robustas y escalables.'],
+  ['Arquitectura tecnológica', 'Diseño de sistemas, microservicios, infraestructura y soluciones empresariales.'],
+  ['Plataformas SaaS', 'Construcción y evolución de productos digitales bajo modelos de software como servicio.'],
+  ['Integración y automatización', 'Conectamos sistemas, optimizamos procesos y automatizamos operaciones.'],
+  ['Cloud & Infrastructure', 'Diseño e implementación de infraestructura tecnológica moderna.'],
+  ['Consultoría tecnológica', 'Acompañamiento estratégico para modernizar y transformar tu operación.'],
 ]
 
 const esProducts = [
-  ['KOTAILOR', 'Sastrería · SaaS', 'Plataforma SaaS para la gestión integral de sastrerías.', 'En producción'],
-  ['KOMAPRE', 'Mantenimiento', 'Plataforma de gestión de mantenimiento preventivo.', 'Estado por confirmar'],
-  ['INEKO', 'Evaluación', 'Plataforma de evaluación económica y financiera.', 'Estado por confirmar'],
-  ['INVAHUB', 'Inversiones', 'Solución para el seguimiento de inversiones.', 'Estado por confirmar'],
-  ['KOCHEF', 'Culinario', 'Concepto de plataforma para el sector culinario.', 'Concepto'],
-  ['KOPAY', 'Pagos', 'Concepto de plataforma para pagos digitales.', 'Concepto'],
+  ['KOTAILOR', 'Confección · SaaS', 'Plataforma SaaS para la gestión integral de sastrerías y negocios de confección.', 'Operativo'],
+  ['MAPREKO', 'Mantenimiento', 'Gestión del mantenimiento preventivo de propiedades, viviendas y empresas.', 'Disponibilidad por confirmar'],
+  ['INEKO', 'Ingeniería económica', 'Análisis financiero, evaluación de proyectos y decisiones de inversión.', 'Disponibilidad por confirmar'],
+  ['INVAHUB', 'Inversiones', 'Gestión de inversiones, aportaciones de capital y distribución de beneficios.', 'Disponibilidad por confirmar'],
+  ['KOCHEF', 'Educación culinaria', 'Educación culinaria y gestión de recetas, con proyección hacia experiencias personalizadas.', 'Disponibilidad por confirmar'],
+  ['KOPAY', 'Pagos digitales', 'Propuesta de plataforma para pagos digitales y aceptación de pagos móviles.', 'Concepto'],
 ]
 
 const esStages = [
-  ['Descubrimiento', 'Necesidades, actores y objetivos.'],
-  ['Diagnóstico', 'Procesos, riesgos y oportunidades.'],
-  ['Planificación', 'Alcance, prioridades y propuesta.'],
-  ['Diseño y arquitectura', 'Experiencia, datos y tecnología.'],
-  ['Desarrollo', 'Construcción iterativa y validación.'],
-  ['Implementación', 'Despliegue, capacitación y operación.'],
-  ['Soporte y evolución', 'Monitoreo, mejoras y crecimiento.'],
+  ['Comprender', 'Identificamos necesidades, oportunidades y objetivos.'],
+  ['Diseñar', 'Definimos experiencias, arquitectura y soluciones.'],
+  ['Construir', 'Desarrollamos, integramos y validamos tecnología.'],
+  ['Evolucionar', 'Medimos, optimizamos y mejoramos continuamente.'],
 ]
 
 function Brand({ home }: { home: string }) {
   return (
     <a className="brand" href={home} aria-label="KOLECTIV">
-      <img src="/kolectiv.png" alt="KOLECTIV" />
+      <span><img src="/kolectiv.png" alt="" /></span><strong>KOLEC<b>TIV</b></strong>
     </a>
   )
 }
@@ -65,19 +51,37 @@ function Tag({ children }: { children: ReactNode }) {
   )
 }
 
-function Blueprint() {
+function Blueprint({ en }: { en: boolean }) {
+  const paths = [
+    'M34 142H124L177 195H254', 'M72 75H193L245 127H310',
+    'M31 255H130L178 207H241', 'M64 352H160L221 291H287',
+    'M198 385V341L240 299', 'M536 96H460L399 157H343',
+    'M583 169H512L460 221H382', 'M571 290H480L437 247H365',
+    'M532 363H440L375 298H333', 'M312 395V329', 'M318 46V111',
+  ]
   return (
     <div className="blueprint" aria-hidden="true">
+      <div className="diagram-label"><span>FIG. 01</span><span>{en ? 'DIGITAL ARCHITECTURE' : 'ARQUITECTURA DIGITAL'}</span></div>
+      <svg viewBox="0 0 620 435" fill="none">
+        <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#d6e5e8" strokeWidth="1" /></pattern></defs>
+        <rect width="620" height="435" fill="url(#grid)" />
+        <circle cx="310" cy="218" r="158" stroke="#b3ced4" strokeDasharray="4 7" />
+        <circle cx="310" cy="218" r="185" stroke="#d6e5e8" />
+        {paths.map((path, index) => {
+          const point = path.match(/^M(\d+) (\d+)/)!
+          return <g key={path} stroke={index % 3 === 0 ? '#008597' : '#83aeb8'}><path d={path} /><rect x={Number(point[1]) - 3} y={Number(point[2]) - 3} width="6" height="6" fill="#f4f9fa" /></g>
+        })}
+        {[76, 50, 24].map((y, index) => (
+          <g key={y} transform={`translate(0 ${y})`} stroke="#397b8a" strokeLinejoin="round">
+            <path d="M310 107 437 171 437 189 310 253 183 189 183 171Z" fill={index === 2 ? '#d1f0f2' : '#e4f1f3'} />
+            <path d="M183 171 310 235 437 171M310 235V253" /><path d="m230 193 80 40 78-39" stroke="#00a4b4" strokeWidth="2" />
+          </g>
+        ))}
+        <path d="m310 153 76 39-76 39-76-39z" fill="#f0fbfb" stroke="#0094a4" />
+        <path d="m310 170 43 22-43 22-43-22z" fill="#005d74" /><path d="m310 181 21 11-21 11-21-11z" fill="#55c8d0" />
+        <path d="M310 181v-29m43 40h28m-114 0h-28m71 22v15" stroke="#008a99" />
+      </svg>
       <div className="diagram-label"><span>KOLECTIV / SYSTEMS</span><span>01 — 03</span></div>
-      <div className="scene">
-        <div className="scene-orbit orbit-one" /><div className="scene-orbit orbit-two" />
-        <div className="scene-cube">
-          <span className="cube-face cube-front" /><span className="cube-face cube-back" />
-          <span className="cube-face cube-right" /><span className="cube-face cube-left" />
-          <span className="cube-face cube-top" /><span className="cube-face cube-bottom" />
-        </div>
-      </div>
-      <div className="diagram-label"><span>ENGINEERED TO EVOLVE</span><span>●</span></div>
     </div>
   )
 }
@@ -85,37 +89,28 @@ function Blueprint() {
 export default function App({ locale = 'es' }: { locale?: 'es' | 'en' }) {
   const en = locale === 'en'
   const t = (es: string, english: string) => en ? english : es
-  const nav = en ? [['Home', 'inicio'], ['Services', 'servicios'], ['Industries', 'industria'], ['Products', 'productos'], ['Process', 'metodologia'], ['About', 'nosotros']] : esNav
+  const nav = en ? [['Home', 'inicio'], ['About', 'nosotros'], ['Capabilities', 'servicios'], ['Products', 'productos'], ['Contact', 'contacto']] : esNav
   const services = en ? [
-    ['Enterprise software', 'Purpose-built systems that bring operations, information and decisions together.'],
-    ['Applications and platforms', 'Web interfaces and digital platforms designed to evolve with your operations.'],
-    ['Automation', 'Workflows that reduce manual work, errors and turnaround times.'],
-    ['Integrations and APIs', 'Connecting platforms and data across existing systems.'],
-    ['Consulting and architecture', 'Assessment, solution design and technology roadmaps for informed decisions.'],
-    ['Cloud and modernization', 'Modern infrastructure, migration and evolution of existing systems.'],
-    ['Support and maintenance', 'Ongoing support, documentation and improvements for reliable operations.'],
+    ['Software engineering', 'Design and development of modern, robust and scalable applications.'],
+    ['Technology architecture', 'Systems design, microservices, infrastructure and enterprise solutions.'],
+    ['SaaS platforms', 'Building and evolving digital products offered as software as a service.'],
+    ['Integration and automation', 'Connecting systems, optimizing processes and automating operations.'],
+    ['Cloud & infrastructure', 'Design and implementation of modern technology infrastructure.'],
+    ['Technology consulting', 'Strategic guidance to modernize and transform your operations.'],
   ] : esServices
-  const industries = en ? [
-    ['Construction and engineering', 'Operational control, traceability and project coordination.'],
-    ['Real estate and property', 'Asset management, commercial processes and maintenance.'],
-    ['Commerce and distribution', 'Catalogs, inventory, sales and connected operations.'],
-    ['Logistics and transport', 'Tracking, planning, documentation and operational visibility.'],
-    ['Professional services', 'Managing inquiries, clients, deliverables and billing.'],
-    ['Service businesses', 'Automation of recurring processes and customer service.'],
-  ] : esIndustries
   const products = en ? [
-    ['KOTAILOR', 'Tailoring · SaaS', 'A SaaS platform for end-to-end tailoring management.', 'In production'],
-    ['KOMAPRE', 'Maintenance', 'A preventive maintenance management platform.', 'Status to be confirmed'],
-    ['INEKO', 'Evaluation', 'An economic and financial evaluation platform.', 'Status to be confirmed'],
-    ['INVAHUB', 'Investment', 'A solution for investment tracking.', 'Status to be confirmed'],
-    ['KOCHEF', 'Culinary', 'A platform concept for the culinary sector.', 'Concept'],
-    ['KOPAY', 'Payments', 'A digital payments platform concept.', 'Concept'],
+    ['KOTAILOR', 'Tailoring · SaaS', 'A SaaS platform for managing tailoring and garment-making businesses.', 'Operational'],
+    ['MAPREKO', 'Maintenance', 'Preventive maintenance management for properties, homes and businesses.', 'Availability to be confirmed'],
+    ['INEKO', 'Economic engineering', 'Financial analysis, project evaluation and investment decisions.', 'Availability to be confirmed'],
+    ['INVAHUB', 'Investments', 'Management of investments, capital contributions and profit sharing.', 'Availability to be confirmed'],
+    ['KOCHEF', 'Culinary education', 'Culinary education and recipe management, with potential for personalized experiences.', 'Availability to be confirmed'],
+    ['KOPAY', 'Digital payments', 'A proposed digital and mobile payments platform.', 'Concept'],
   ] : esProducts
   const stages = en ? [
-    ['Discovery', 'Needs, stakeholders and objectives.'], ['Assessment', 'Processes, risks and opportunities.'],
-    ['Planning', 'Scope, priorities and proposal.'], ['Design and architecture', 'Experience, data and technology.'],
-    ['Development', 'Iterative delivery and validation.'], ['Implementation', 'Deployment, training and operations.'],
-    ['Support and evolution', 'Monitoring, improvements and growth.'],
+    ['Understand', 'We identify needs, opportunities and objectives.'],
+    ['Design', 'We define experiences, architecture and solutions.'],
+    ['Build', 'We develop, integrate and validate technology.'],
+    ['Evolve', 'We measure, optimize and improve continuously.'],
   ] : esStages
   const [menu, setMenu] = useState(false)
   const [selected, setSelected] = useState(0)
@@ -169,7 +164,7 @@ export default function App({ locale = 'es' }: { locale?: 'es' | 'en' }) {
               <a key={id} href={`#${id}`} onClick={() => setMenu(false)}>{label}</a>
             ))}
           </nav>
-          <a className="button primary header-cta" href="#contacto">{t('Solicitar evaluación', 'Discuss your project')} <span>↗</span></a>
+          <a className="button primary header-cta" href="#contacto">{t('Hablemos', 'Let’s talk')} <span>↗</span></a>
           <a className="language" href={en ? '/' : '/en/'} hrefLang={en ? 'es' : 'en'} aria-label={en ? 'ES — Cambiar a español' : 'EN — Switch to English'}>{en ? 'ES' : 'EN'}</a>
           <button
             className="menu"
@@ -186,18 +181,18 @@ export default function App({ locale = 'es' }: { locale?: 'es' | 'en' }) {
         <section id="inicio" className="hero">
           <div className="shell hero-grid">
             <div>
-              <Tag>{t('INGENIERÍA · TECNOLOGÍA · EVOLUCIÓN', 'ENGINEERING · TECHNOLOGY · EVOLUTION')}</Tag>
-              <h1>{t('Tu empresa tiene desafíos.', 'Your business has challenges.')}<em> {t('Nosotros construimos las soluciones.', 'We engineer the solutions.')}</em></h1>
-              <p>{t('Diseñamos y desarrollamos software empresarial, automatizamos procesos e integramos tecnología para ayudar a las empresas a operar mejor, crecer y competir.', 'We design and build enterprise software, automate processes and integrate technology to help organizations operate, grow and compete.')}</p>
+              <Tag>ENGINEERING · TECHNOLOGY · INNOVATION</Tag>
+              <h1>{t('Transformamos ideas en tecnología que', 'We turn ideas into technology that')} <em>{t('impulsa el futuro.', 'moves the future forward.')}</em></h1>
+              <p>{t('En KOLECTIV diseñamos, desarrollamos y construimos soluciones tecnológicas que resuelven problemas reales, optimizan procesos y crean nuevas oportunidades de crecimiento.', 'At KOLECTIV, we design and build technology solutions that solve real problems, optimize processes and create new opportunities for growth.')}</p>
               <div className="actions">
-                <a className="button primary" href="#contacto">{t('Solicitar evaluación tecnológica', 'Discuss your project')} <span>↗</span></a>
-                <a className="button outline" href="#servicios">{t('Explorar nuestros servicios', 'Explore our services')} <span>→</span></a>
+                <a className="button primary" href="#productos">{t('Conoce nuestros productos', 'Explore our products')} <span>↗</span></a>
+                <a className="button outline" href="#contacto">{t('Hablemos de tu proyecto', 'Discuss your project')} <span>→</span></a>
               </div>
             </div>
-            <Blueprint />
+            <Blueprint en={en} />
           </div>
           <div className="shell hero-foot">
-            <span>{t('REPÚBLICA DOMINICANA · INGENIERÍA PARA EMPRESAS', 'DOMINICAN REPUBLIC · ENGINEERING FOR BUSINESS')}</span>
+            <span>{t('REPÚBLICA DOMINICANA · VISIÓN GLOBAL', 'DOMINICAN REPUBLIC · GLOBAL VISION')}</span>
             <a href="#nosotros">{t('EXPLORAR', 'EXPLORE')} <b>↓</b></a>
           </div>
         </section>
@@ -207,19 +202,19 @@ export default function App({ locale = 'es' }: { locale?: 'es' | 'en' }) {
           <div className="split">
             <h2>{t('Ingeniería con visión.', 'Engineering with vision.')}<br /><em>{t('Tecnología con propósito.', 'Technology with purpose.')}</em></h2>
             <div className="copy">
-              <p>{t('KOLECTIV es una empresa dominicana de ingeniería tecnológica enfocada en desarrollar soluciones digitales para empresas, emprendedores y organizaciones.', 'KOLECTIV is a Dominican technology engineering company building digital solutions for businesses, entrepreneurs and organizations.')}</p>
-              <p>{t('Combinamos ingeniería de software, arquitectura tecnológica, automatización e integración de sistemas para construir soluciones propias del problema que atienden.', 'We combine software engineering, technology architecture, automation and systems integration to build solutions shaped around each challenge.')}</p>
+              <p>{t('KOLECTIV es una compañía tecnológica enfocada en diseñar, desarrollar y evolucionar soluciones digitales.', 'KOLECTIV is a technology company focused on designing, developing and evolving digital solutions.')}</p>
+              <p>{t('Combinamos ingeniería de software, pensamiento estratégico y conocimiento tecnológico para construir productos que generen valor real. Buscamos crear tecnología capaz de transformar industrias, simplificar operaciones y conectar oportunidades.', 'We combine software engineering, strategic thinking and technology expertise to build products that deliver real value. We create technology that can transform industries, simplify operations and connect opportunities.')}</p>
             </div>
           </div>
           <div className="principles">
             {(en ? [
-              ['Engineering', 'Architecture, technical quality and responsibility.'],
-              ['Trust', 'Clear decisions, verifiable scope and direct communication.'],
-              ['Evolution', 'Technology prepared to grow, adapt and endure.'],
+              ['Engineering', 'Architecture, quality and technical excellence.'],
+              ['Innovation', 'Technology solutions for real problems.'],
+              ['Evolution', 'Scalable products ready to grow.'],
             ] : [
-              ['Ingeniería', 'Arquitectura, calidad técnica y responsabilidad.'],
-              ['Confianza', 'Decisiones claras, alcance verificable y comunicación directa.'],
-              ['Evolución', 'Tecnología preparada para crecer, adaptarse y mantenerse.'],
+              ['Ingeniería', 'Arquitectura, calidad y excelencia técnica.'],
+              ['Innovación', 'Soluciones tecnológicas para problemas reales.'],
+              ['Evolución', 'Productos escalables preparados para crecer.'],
             ]).map(([title, text], index) => (
               <article key={title}><small>0{index + 1}</small><h3>{title}</h3><p>{text}</p></article>
             ))}
@@ -227,37 +222,23 @@ export default function App({ locale = 'es' }: { locale?: 'es' | 'en' }) {
         </section>
 
         <section id="servicios" className="surface">
-          <div className="shell section">
-            <Tag>{t('02 / SERVICIOS', '02 / SERVICES')}</Tag>
-            <h2>{t('Construimos capacidades', 'We build capabilities')}<br />{t('para transformar la operación.', 'to transform operations.')}</h2>
+          <div id="capacidades" className="shell section">
+            <Tag>{t('02 / CAPACIDADES', '02 / CAPABILITIES')}</Tag>
+            <h2>{t('Construimos soluciones', 'We build solutions')}<br />{t('de principio a fin.', 'from start to finish.')}</h2>
             <div className="capabilities">
               {services.map(([title, text], index) => (
                 <article key={title}><small>0{index + 1}</small><div><h3>{title}</h3><p>{text}</p></div></article>
               ))}
             </div>
-            <a className="button outline service-cta" href="#contacto">{t('Consultar nuestros servicios', 'Discuss our services')} <span>→</span></a>
-          </div>
-        </section>
-
-        <section id="industria" className="shell section">
-          <Tag>{t('03 / INDUSTRIAS', '03 / INDUSTRIES')}</Tag>
-          <div className="split">
-            <h2>{t('Soluciones conectadas', 'Solutions grounded')}<br /><em>{t('a contextos reales.', 'in real-world needs.')}</em></h2>
-            <p>{t('Analizamos la operación de cada sector para identificar procesos, integraciones y experiencias que pueden beneficiarse de una solución tecnológica propia.', 'We examine how each sector operates to identify processes, integrations and experiences that can benefit from a tailored technology solution.')}</p>
-          </div>
-          <div className="industry-grid">
-            {industries.map(([title, text], index) => (
-              <article key={title}><small>0{index + 1}</small><h3>{title}</h3><p>{text}</p></article>
-            ))}
           </div>
         </section>
 
         <section id="productos" className="dark">
           <div className="shell section">
-            <Tag>{t('04 / ECOSISTEMA DE PRODUCTOS', '04 / PRODUCT ECOSYSTEM')}</Tag>
+            <Tag>{t('03 / ECOSISTEMA DE PRODUCTOS', '03 / PRODUCT ECOSYSTEM')}</Tag>
             <div className="split">
-              <h2>{t('Evidencia de capacidad.', 'Capability in practice.')}<br />{t('Ingeniería en evolución.', 'Engineering in evolution.')}</h2>
-              <p>{t('Presentamos el ecosistema de productos de KOLECTIV con su estado real, sin convertir proyectos conceptuales en ofertas disponibles.', 'Explore the KOLECTIV product ecosystem and the current status of each initiative.')}</p>
+              <h2>{t('Tecnología que se', 'Technology that becomes')}<br />{t('convierte en soluciones.', 'solutions.')}</h2>
+              <p>{t('Desarrollamos productos digitales especializados para resolver necesidades concretas en diferentes industrias.', 'We develop specialized digital products to address specific needs across industries.')}</p>
             </div>
             <div className="catalog">
               <div className="catalog-list" aria-label={t('Seleccionar producto', 'Select a product')}>
@@ -281,10 +262,23 @@ export default function App({ locale = 'es' }: { locale?: 'es' | 'en' }) {
           </div>
         </section>
 
+        <section className="shell section">
+          <Tag>{t('04 / FILOSOFÍA', '04 / PHILOSOPHY')}</Tag>
+          <div className="split">
+            <h2>{t('No desarrollamos tecnología por desarrollar.', 'We do not build technology for its own sake.')}</h2>
+            <div className="copy">
+              <p>{t('Creemos que la tecnología debe tener un propósito claro. Cada solución parte de comprender un problema, diseñar una estrategia y desarrollar una herramienta capaz de generar resultados.', 'We believe technology should have a clear purpose. Every solution starts with understanding a problem, designing a strategy and building a tool capable of delivering results.')}</p>
+              <ul className="values">
+                {(en ? ['Strategic thinking', 'Quality engineering', 'People-centered design', 'Scalable architecture', 'Continuous innovation'] : ['Pensamiento estratégico', 'Ingeniería de calidad', 'Diseño centrado en las personas', 'Arquitectura escalable', 'Innovación continua']).map((value) => <li key={value}>{value}</li>)}
+              </ul>
+            </div>
+          </div>
+        </section>
+
         <section id="metodologia" className="surface">
           <div className="shell section">
-            <Tag>{t('05 / METODOLOGÍA', '05 / PROCESS')}</Tag>
-            <h2>{t('De la necesidad a la evolución continua.', 'From business need to continuous evolution.')}</h2>
+            <Tag>{t('05 / PROCESO', '05 / PROCESS')}</Tag>
+            <h2>{t('De la idea a la evolución.', 'From idea to evolution.')}</h2>
             <div className="principles stages">
               {stages.map(([title, text], index) => (
                 <article key={title}><small>0{index + 1} —</small><h3>{title}</h3><p>{text}</p></article>
@@ -295,10 +289,10 @@ export default function App({ locale = 'es' }: { locale?: 'es' | 'en' }) {
 
         <section id="contacto" className="shell section">
           <Tag>{t('06 / CONTACTO', '06 / CONTACT')}</Tag>
-          <div className="split contact-grid">
+          <div className="split">
             <div>
-              <h2>{t('Cuéntanos tu proyecto.', 'Tell us about your project.')}<br /><em>{t('Construyamos lo que sigue.', 'Let’s build what comes next.')}</em></h2>
-              <p className="mt-5">{t('Solicita una evaluación tecnológica. Revisaremos tu necesidad y el contexto antes de definir una propuesta de alcance.', 'Request a technology assessment. We will review your needs and context before proposing a scope.')}</p>
+              <h2>{t('Construyamos', 'Let’s build')}<br /><em>{t('lo que sigue.', 'what comes next.')}</em></h2>
+              <p className="mt-5">{t('¿Tienes una idea, un desafío tecnológico o una oportunidad de innovación? Conversemos sobre cómo podemos convertirla en una solución.', 'Have an idea, a technology challenge or an opportunity to innovate? Let’s discuss how we can turn it into a solution.')}</p>
             </div>
             <form onSubmit={submitContact} onInput={() => formStatus !== 'sending' && setFormStatus('idle')}>
               <label>{t('Nombre', 'Name')}<input required maxLength={120} autoComplete="name" name="name" /></label>
@@ -336,15 +330,15 @@ export default function App({ locale = 'es' }: { locale?: 'es' | 'en' }) {
 
       <footer className="dark">
         <div className="shell footer">
-          <div><Brand home={en ? '/en/#inicio' : '/#inicio'} /><p>{t('Ingeniería tecnológica para empresas que quieren evolucionar.', 'Technology engineering for businesses ready to evolve.')}</p></div>
+          <div><Brand home={en ? '/en/#inicio' : '/#inicio'} /><p>{t('Compañía de ingeniería de software, tecnología e innovación digital.', 'A software engineering, technology and digital innovation company.')}</p></div>
           <nav aria-label={t('Navegación del pie', 'Footer navigation')}>
             {nav.slice(1).map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}
           </nav>
-          <strong>{t('Ingeniería. Confianza. Evolución.', 'Engineering. Trust. Evolution.')}</strong>
+          <strong>Engineering what comes next.</strong>
           <div className="footer-end">
             <span>{t('© 2026 KOLECTIV | Derechos Reservados.', '© 2026 KOLECTIV | All rights reserved.')}</span>
-            <a href="/politica-de-privacidad">{t('Política de privacidad', 'Privacy policy (Spanish)')}</a>
-            <a href="/terminos-y-condiciones">{t('Términos y condiciones', 'Terms and conditions (Spanish)')}</a>
+            <a href={en ? '/en/politica-de-privacidad' : '/politica-de-privacidad'}>{t('Política de privacidad', 'Privacy policy')}</a>
+            <a href={en ? '/en/terminos-y-condiciones' : '/terminos-y-condiciones'}>{t('Términos y condiciones', 'Terms and conditions')}</a>
             <a href={en ? '/' : '/en/'} hrefLang={en ? 'es' : 'en'}>{en ? 'Español' : 'English'}</a>
           </div>
         </div>

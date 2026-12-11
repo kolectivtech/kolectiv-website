@@ -19,7 +19,7 @@ export default function Motion() {
 
     const groups = [
       ['#nosotros h2', '#nosotros .copy', '#nosotros .principles'],
-      ['#capacidades h2', '#capacidades .capabilities'],
+      ['#servicios h2', '#servicios .capabilities'],
       ['#productos h2', '#productos .catalog'],
       ['main > section:nth-of-type(5) h2', 'main > section:nth-of-type(5) .values'],
       ['.stages article'],

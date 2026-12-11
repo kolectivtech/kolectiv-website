@@ -10,7 +10,7 @@ test.after(() => vite.close())
 
 test('English form preserves the existing option values and field names', () => {
   const html = renderToStaticMarkup(createElement(Site, { path: '/en/' }))
-  assert.match(html, /Your business has challenges/)
+  assert.match(html, /We turn ideas into technology/)
   assert.match(html, /name="projectType"/)
   assert.match(html, /value="Desarrollo de software">Software development/)
   assert.match(html, /value="Construcción e ingeniería">Construction and engineering/)
@@ -25,5 +25,16 @@ test('legal routes render drafts rather than the homepage', () => {
     const html = renderToStaticMarkup(createElement(Site, { path }))
     assert.match(html, new RegExp(`<h1>${title}</h1>`))
     assert.match(html, /Borrador para revisión jurídica/)
+  }
+})
+
+test('English legal routes render translated drafts', () => {
+  for (const [path, title] of [
+    ['/en/politica-de-privacidad', 'Privacy policy'],
+    ['/en/terminos-y-condiciones', 'Terms and conditions'],
+  ]) {
+    const html = renderToStaticMarkup(createElement(Site, { path }))
+    assert.match(html, new RegExp(`<h1>${title}</h1>`))
+    assert.match(html, /Draft for legal review/)
   }
 })

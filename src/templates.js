@@ -60,8 +60,7 @@ export function confirmation(contact) {
       <h1 style="color:#005D74;font-size:20px">¿Qué sigue?</h1>
       <ol><li>Revisaremos los detalles de tu solicitud.</li><li>Evaluaremos tus necesidades.</li><li>Te contactaremos para dar seguimiento.</li></ol>
       <p>Agradecemos tu interés y la oportunidad de colaborar contigo.</p>
-      <p><strong style="color:#005D74">KOLECTIV</strong><br>Ingeniería de Software · Soluciones Tecnológicas · Transformación Digital<br>
-      <a style="color:#005D74" href="https://kolectiv.com.do">https://kolectiv.com.do</a></p>
+      <p><a href="https://kolectiv.com.do"><img src="https://kolectiv.com.do/firma_kolectiv.png" alt="KOLECTIV — Notificaciones corporativas, Ingeniería de Software y Tecnología. kolectiv.com.do" width="560" style="display:block;width:100%;max-width:560px;height:auto;border:0"></a></p>
       <p style="font-size:13px">Este es un mensaje automático. Por favor, no respondas directamente a esta dirección.</p>`),
     text: `Hola, ${contact.name}:
 

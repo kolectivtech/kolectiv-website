@@ -62,6 +62,8 @@ test('renders accented input safely in HTML and retains plain-text templates', (
   assert.match(internal.text, /Automatización & datos\nSegunda línea/)
   assert.match(visitor.html, /María &lt;López&gt;/)
   assert.match(visitor.text, /María <López>/)
+  assert.match(visitor.html, /src="https:\/\/kolectiv\.com\.do\/firma_kolectiv\.png"/)
+  assert.match(visitor.text, /https:\/\/kolectiv\.com\.do/)
 })
 
 test('ignores removed fields in incoming legacy payloads', async (t) => {
